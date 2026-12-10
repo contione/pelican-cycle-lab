@@ -12,5 +12,12 @@
     "date": "2026.11.20",
     "testedAt": "2026-11-20T00:12:04+08:00",
     "path": "versions/2026-11-20-gpt-6.2-astra.html"
+  },
+  {
+    "id": "2026-12-11-gemini-4-neon",
+    "model": "Gemini 4 Neon",
+    "date": "2026.12.11",
+    "testedAt": "2026-12-11T01:20:45+08:00",
+    "path": "versions/2026-12-11-gemini-4-neon.html"
   }
 ]
