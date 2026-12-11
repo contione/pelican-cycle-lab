@@ -13,6 +13,7 @@
 - `versions/2026-11-20-gpt-6.2-astra.html`：新版「灯塔夜班」独立 HTML SVG 动画页面，页面标记为 `gpt-6.2-astra`，测试时间为 `2026-11-20T00:12:04+08:00`（北京时间）。
 - `versions/2026-12-11-gemini-4-neon.html`：新版「霓虹海湾 · 渔市晚归」独立 HTML SVG 动画页面，页面标记为 `Gemini 4 Neon`，测试时间为 `2026-12-11T01:20:45+08:00`（北京时间）。
 - `versions/2026-12-11-claude-sonnet-5.5.html`：新版「晨光风车道 · 面包早班」独立 HTML SVG 动画页面，页面标记为 `Claude Sonnet 5.5`，测试时间为 `2026-12-11T12:48:07+08:00`（北京时间）。
+- `versions/2026-12-11-claude-opus-5.5.html`：新版「雪原夜邮」独立 HTML SVG 动画页面，页面标记为 `Claude Opus 5.5`，测试时间为 `2026-12-11T13:13:56+08:00`（北京时间）。
 - `versions/2026-12-11-2327-claude-opus-5.5.html`：新版「麦浪夕照 · 风筝随行」独立 HTML SVG 动画页面，页面标记为 `Claude Opus 5.5`，测试时间为 `2026-12-11T23:27:11+08:00`（北京时间）。
 - `versions.json`：版本元数据目录。
 

@@ -595,7 +595,8 @@
           <option value="versions/2026-11-20-gpt-6.2-astra.html">2026.11.20 · gpt-6.2-astra</option>
           <option value="versions/2026-12-11-gemini-4-neon.html">2026.12.11 · Gemini 4 Neon</option>
           <option value="versions/2026-12-11-claude-sonnet-5.5.html">2026.12.11 · Claude Sonnet 5.5</option>
-          <option value="versions/2026-12-11-2327-claude-opus-5.5.html" selected>2026.12.11 · Claude Opus 5.5</option>
+          <option value="versions/2026-12-11-claude-opus-5.5.html">2026.12.11 13:13 · Claude Opus 5.5</option>
+          <option value="versions/2026-12-11-2327-claude-opus-5.5.html" selected>2026.12.11 23:27 · Claude Opus 5.5</option>
         </select>
       </div>
     </section>
@@ -834,7 +835,7 @@
     if (location.protocol !== 'file:') {
       fetch(new URL('versions.json', base))
         .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
-        .then(vs => el.edition.replaceChildren(...vs.map(v => new Option(`${v.date} · ${v.model}`, v.path, false, v.id === VERSION_ID))))
+        .then(vs => el.edition.replaceChildren(...vs.map(v => new Option(`${v.date}${vs.filter(o => o.date === v.date && o.model === v.model).length > 1 ? ' ' + v.testedAt.slice(11, 16) : ''} · ${v.model}`, v.path, false, v.id === VERSION_ID))))
         .catch(() => {});
     }
   </script>

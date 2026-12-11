@@ -28,6 +28,13 @@
     "path": "versions/2026-12-11-claude-sonnet-5.5.html"
   },
   {
+    "id": "2026-12-11-claude-opus-5.5",
+    "model": "Claude Opus 5.5",
+    "date": "2026.12.11",
+    "testedAt": "2026-12-11T13:13:56+08:00",
+    "path": "versions/2026-12-11-claude-opus-5.5.html"
+  },
+  {
     "id": "2026-12-11-2327-claude-opus-5.5",
     "model": "Claude Opus 5.5",
     "date": "2026.12.11",
