@@ -40,12 +40,5 @@
     "date": "2026.12.11",
     "testedAt": "2026-12-11T23:27:11+08:00",
     "path": "versions/2026-12-11-2327-claude-opus-5.5.html"
-  },
-  {
-    "id": "2026-12-12-gpt-6.3-astra",
-    "model": "gpt-6.3-astra",
-    "date": "2026.12.12",
-    "testedAt": "2026-12-12T12:23:19+08:00",
-    "path": "versions/2026-12-12-gpt-6.3-astra.html"
   }
 ]
