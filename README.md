@@ -1,35 +1,52 @@
 # Pelican Cycle Lab
 
-一个纯静态的 SVG 2D 动画实验仓库：鹈鹕骑自行车，并记录不同模型生成页面的测试版本。
+一个无依赖的静态 HTML/SVG 模型实验归档站，主题是“鹈鹕骑自行车”。每次实验都是独立 HTML，便于复查、对比和在 GitHub Pages 上访问。
 
-仓库地址：[contione/pelican-cycle-lab](https://github.com/contione/pelican-cycle-lab)
+- GitHub：<https://github.com/contione/pelican-cycle-lab>
+- 在线访问：<https://contione.github.io/pelican-cycle-lab/>
 
-在线访问：[GitHub Pages](https://contione.github.io/pelican-cycle-lab/)
+## 下一次测试提示词
 
-## 页面与版本
+```text
+创建一个 HTML，用 SVG 绘制鹈鹕骑自行车的 2D 动画，标注测试时间和模型版本：gpt-6.3-astra。
+```
 
-- `index.html`：展示最新动画，并提供历史版本选择器。
-- `versions/2026-09-17-gpt-6-astra.html`：首个独立 HTML SVG 动画页面，页面标记为 `gpt-6-astra`。
-- `versions/2026-11-20-gpt-6.2-astra.html`：新版「灯塔夜班」独立 HTML SVG 动画页面，页面标记为 `gpt-6.2-astra`，测试时间为 `2026-11-20T00:12:04+08:00`（北京时间）。
-- `versions/2026-12-11-gemini-4-neon.html`：新版「霓虹海湾 · 渔市晚归」独立 HTML SVG 动画页面，页面标记为 `Gemini 4 Neon`，测试时间为 `2026-12-11T01:20:45+08:00`（北京时间）。
-- `versions/2026-12-11-claude-sonnet-5.5.html`：新版「晨光风车道 · 面包早班」独立 HTML SVG 动画页面，页面标记为 `Claude Sonnet 5.5`，测试时间为 `2026-12-11T12:48:07+08:00`（北京时间）。
-- `versions/2026-12-11-claude-opus-5.5.html`：新版「雪原夜邮」独立 HTML SVG 动画页面，页面标记为 `Claude Opus 5.5`，测试时间为 `2026-12-11T13:13:56+08:00`（北京时间）。
-- `versions/2026-12-11-2327-claude-opus-5.5.html`：新版「麦浪夕照 · 风筝随行」独立 HTML SVG 动画页面，页面标记为 `Claude Opus 5.5`，测试时间为 `2026-12-11T23:27:11+08:00`（北京时间）。
-- `versions/2026-12-12-1641-gpt-6.3-astra.html`：「海风橘子号」独立 HTML SVG 动画页面，模型标签为 `gpt-6.3-astra`，测试时间为 `2026-12-12T16:41:13+08:00`（北京时间）。
-- `versions.json`：版本元数据目录。
+下次只换模型名，不需要补充排版要求。`AGENTS.md` 规定从空白画布独立创作，不参考历史 SVG。模板固定标题、画布、下方控制栏和档案信息。“日期 · 模型”位于控制栏右侧，手机端排在控件下方。
 
-后续模型测试请新增独立 HTML 文件并更新 `versions.json`，保留已有版本；历史页面可通过目录链接单独访问。页面中的时间使用北京时间（UTC+8）记录真实测试时间，不用访问时间代替测试时间。
+## 实验流程
 
-`versions.json` 中每条记录包含 `id`、`model`、`date`、`testedAt`、`path`。新增版本时，同时更新首页展示，并将页面的 `VERSION_ID` 设置为对应的 `id`；同一天重复测试同一模型时，在文件名及 ID 中加入时间，避免覆盖。模型名称为本次实验指定的标签。
+1. 新建草稿：
 
-页面支持暂停/继续、0.5–2 倍速度、重新开始，并遵循系统的减少动态效果设置。动画由内联 SVG 与 JavaScript 驱动，页面没有外部字体、图片或运行时依赖。
+   ```powershell
+   rtk proxy python tools/experiment.py new "模型名称"
+   ```
 
-GitHub Pages 使用 `main` 分支根目录发布，推送后会自动更新。
+   在项目根目录创建 `draft.html`，并自动记录上海时间（`+08:00`）作为本次实验的开工时间。
 
-项目无需安装依赖。要在本地预览，可在仓库根目录运行：
+2. 编辑 `draft.html`：只在六个 `EDIT` 区域写标题、简介、图注、SVG 和动画逻辑。模板 `templates/experiment.html` 自带播放器和归档布局。先预览草稿，移除两处 TODO，确认动画可用。
+
+3. 完成本次实验后归档：
+
+   ```powershell
+   rtk proxy python tools/experiment.py finish
+   ```
+
+   命令负责本地归档、追加 `versions.json`、更新首页；不执行 Git 操作。历史原件不修改。
+
+4. 检查一致性：
+
+   ```powershell
+   rtk proxy python tools/experiment.py check
+   ```
+
+`versions.json` 是唯一维护的版本目录。工具自动把当时的选项写入 HTML，方便离线打开；在线时会读取最新目录。归档文件名包含日期、时分和模型名，已存在的文件不会被覆盖。旧实验保留原始排版。
+
+## 本地预览
+
+项目无需安装依赖。在根目录运行：
 
 ```powershell
 rtk proxy python -m http.server 4173
 ```
 
-然后打开 <http://localhost:4173/>。
+然后打开 <http://localhost:4173/>。请在桌面和移动尺寸下检查动画、暂停/继续、速度、重启、历史链接和减少动态效果；页面显示的模型标签只是实验记录，不独立证明后端实际模型身份。
