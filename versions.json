@@ -47,5 +47,12 @@
     "date": "2026.12.12",
     "testedAt": "2026-12-12T16:41:13+08:00",
     "path": "versions/2026-12-12-1641-gpt-6.3-astra.html"
+  },
+  {
+    "id": "2026-12-13-2147-deepseek-flash",
+    "model": "deepseek-flash",
+    "date": "2026.12.13",
+    "testedAt": "2026-12-13T21:47:09+08:00",
+    "path": "versions/2026-12-13-2147-deepseek-flash.html"
   }
 ]
