@@ -5,7 +5,8 @@
 ## 1. 从空白开始
 
 - 只用用户指定的模型标签，缺少且无法确定时只问模型名。标签是实验记录，不代表独立验证了后端。除用户另有要求，不给本次绘画添加额外题材约束。
-- 创作前不要打开、截图、复制或检索 `index.html`、`versions/*.html`、旧提交、旧预览图或其他模型的 SVG 和动画实现。可以读 `versions.json` 的元数据。**不要把旧页面当模板。** 用户明确要求对比、维护旧作时除外。
+- **独立创作，不参考历史版本。** 创作前不要打开、截图、复制、检索或反推 `index.html`、`versions/*.html`、旧提交、旧预览图、旧会话记录或其他模型的 SVG 和动画实现；不得复用、仿写或微调旧作的造型、配色、构图、场景与代码。可以读 `versions.json` 的元数据，也只以 `templates/experiment.html` 作为外壳约定。新版本的 SVG 与 `draw(t)` 必须从空白画布自行设计、从零手写，**不要把旧页面当模板、灵感来源或素材库。**
+- 只有用户明确要求对比、维护旧作（例如修复所有页面共用的版本选择器）时，才可读取或修改历史文件；维护范围仅限公共外壳，维护完成后创作新版本仍须按「从空白开始」执行，不得把看过的旧作内容带入新作。
 - 在根目录执行 `rtk proxy python tools/experiment.py new "模型名"`。它仅用 `templates/experiment.html` 和清单生成 `draft.html`，按 Asia/Shanghai 记录真实开工时间（ISO 8601，`+08:00`）。草稿已存在时先确认归属，不覆盖别人的工作。
 
 ## 2. 只编辑 draft.html 的 EDIT 区域
@@ -14,9 +15,10 @@
 - `svg`：从零手写原创内联 SVG，保留 `art-title` 和 `art-desc`，替换说明，移除 TODO。桌面画布 `0 0 1200 530`，手机取中央 `280 0 640 530`。主体在两种构图中都要完整。不要用位图、外链、第三方库或构建依赖。
 - `motion`：独立编写动画，移除 TODO。`draw(t)` 按传入的秒数绘制，返回模拟里程（米）；`layoutScene(small)` 可调整手机构图。模板提供 `svg`、`byId`、`move`、`transform`、`pi`、`tau`、`sin`、`cos`。所有运动共用模板时钟，不另开循环、定时器或独立播放的 CSS/SMIL 动画。
 - 固定顺序：刊头 → 标题与说明 → SVG 与图注 → **下方控制栏（左侧暂停/速度滑杆/重启/状态，右侧「日期 · 模型」，窄屏另起一行）** → 模型记录、测试时间、静态留档 → 页脚。不要把版本切换移到上方。
+- 每个版本页内嵌的版本选择器必须始终包含**全部版本**。新增版本时由 `tools/experiment.py finish` 自动同步所有历史页面的选择器列表（只替换选择器选项，不改旧作品区域与播放逻辑）；不要手工维护重复清单，不要改变已有条目顺序。
 
 ## 3. 验证并留档
 
-1. 本地预览 `draft.html`，实测桌面和手机、连续运动、暂停/继续、0.5–2× 调速、重启归零及减少动态效果。确认后才运行 `rtk proxy python tools/experiment.py finish`。该命令消费草稿，新增 `versions/日期-时分-模型.html`，追加 `versions.json` 并同步首页；不自动提交或推送。
-2. 运行 `rtk proxy python tools/experiment.py check`。核对新页面的日期、模型、`VERSION_ID`、底部选择器及离线链接。用清单和文件存在性验证历史目标，不需要打开旧作品。不要手动维护重复清单、替换历史文件或改变已有条目顺序。
-3. 每版 HTML 必须自包含 HTML/CSS/SVG/JS，直接双击和 GitHub Pages 都能播放。`versions.json` 只存 `id`、`model`、`date`、`testedAt`、`path`。只在用户要求时提交、推送。
+1. 本地预览 `draft.html`，实测桌面和手机、连续运动、暂停/继续、0.5–2× 调速、重启归零及减少动态效果。确认后才运行 `rtk proxy python tools/experiment.py finish`。该命令消费草稿，新增 `versions/日期-时分-模型.html`，追加 `versions.json`，同步首页并自动同步全部历史页面的内嵌版本选择器；不自动提交或推送。
+2. 运行 `rtk proxy python tools/experiment.py check`。核对新页面的日期、模型、`VERSION_ID`、底部选择器及离线链接；`check` 同时校验所有归档页面的选择器与 `versions.json` 一致。至少实测一次「最新页 → 旧页 → 最新页」的往返切换，并确认旧页面选择器包含最新版本（直接双击 `file://` 与 HTTP 两种方式都测）；历史目标用清单和文件存在性核对，不需要为此打开旧作品。
+3. 每版 HTML 必须自包含 HTML/CSS/SVG/JS，直接双击和 GitHub Pages 都能播放。`versions.json` 只存 `id`、`model`、`date`、`testedAt`、`path`。不要手动维护重复清单或改变已有条目顺序；不得替换历史作品区与归档路径（`finish` 自动同步版本选择器属于公共外壳维护）。只在用户要求时提交、推送。
