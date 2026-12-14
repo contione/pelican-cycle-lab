@@ -97,7 +97,17 @@
     <section class="metadata" aria-label="模型测试版本信息">
       <div><span class="meta-label">MODEL / 测试模型</span><span class="model">gpt-6-astra</span></div>
       <div><span class="meta-label">TESTED AT / 测试时间</span><time id="tested-at" class="test-time" datetime="2026-09-17T00:06:35+08:00">2026-09-17 00:06:35</time><span class="zone">UTC+8 · 北京时间</span></div>
-      <div class="version-meta"><label class="meta-label" for="version">EDITION / 版本档案</label><select id="version" class="version-select"><option value="2026-09-17-gpt-6-astra">01 — gpt-6-astra · 2026.09.17</option></select><p class="version-note">每次测试独立留档，下一次灵感也有迹可循。</p></div>
+      <div class="version-meta"><label class="meta-label" for="version">EDITION / 版本档案</label><select id="version" class="version-select">
+          <option value="2026-09-17-gpt-6-astra" selected>01 — gpt-6-astra · 2026.09.17</option>
+          <option value="2026-11-20-gpt-6.2-astra">02 — gpt-6.2-astra · 2026.11.20</option>
+          <option value="2026-12-11-gemini-4-neon">03 — Gemini 4 Neon · 2026.12.11</option>
+          <option value="2026-12-11-claude-sonnet-5.5">04 — Claude Sonnet 5.5 · 2026.12.11</option>
+          <option value="2026-12-11-claude-opus-5.5">05 — Claude Opus 5.5 · 2026.12.11</option>
+          <option value="2026-12-11-2327-claude-opus-5.5">06 — Claude Opus 5.5 · 2026.12.11</option>
+          <option value="2026-12-12-1641-gpt-6.3-astra">07 — gpt-6.3-astra · 2026.12.12</option>
+          <option value="2026-12-13-2147-deepseek-flash">08 — deepseek-flash · 2026.12.13</option>
+          <option value="2026-12-14-2147-deepseek-flash">09 — deepseek-flash · 2026.12.14</option>
+        </select><p class="version-note">每次测试独立留档，下一次灵感也有迹可循。</p></div>
     </section>
   </main>
   <footer><span>纯 SVG 绘制 · 2D 动画 · 为一点点快乐而骑行</span><span>PELICAN CYCLE LAB © 2026</span></footer>
@@ -163,7 +173,7 @@
     if (location.protocol === 'file:') return;
     const root = new URL(location.pathname.includes('/versions/') ? '../' : './', location.href);
     try {
-      const response = await fetch(new URL('versions.json', root));
+      const response = await fetch(new URL('versions.json', root), { cache: 'no-cache' });
       if (!response.ok) throw new Error(`Version index: ${response.status}`);
       const versions = await response.json();
       $('version').replaceChildren(...versions.map((version, index) => {
@@ -178,6 +188,12 @@
     } catch { document.querySelector('.version-note').textContent = '版本目录暂不可用，当前动画仍可独立播放。'; }
   }
   loadVersions();
+  if (location.protocol === 'file:') {
+    const root = new URL(location.pathname.includes('/versions/') ? '../' : './', location.href);
+    $('version').addEventListener('change', event => {
+      location.href = new URL(`versions/${event.target.value}.html`, root).href;
+    });
+  }
 </script>
 </body>
 </html>

@@ -51,7 +51,17 @@
 <path d="M461 184q31-10 56 1 28 14 55 18l46 11q12 4 4 10-5 3-16-1l-56-9q-22 2-47 7-34 4-45-24" fill="#e6dac0"/><path d="M462 193q17 12 44 10m-42-3q16 12 34 10m-26-1q13 8 23 7" fill="none" stroke="#aa9e8d"/>
 </g><path id="nearLeg" fill="none" stroke="#d69357" stroke-width="10"/><g id="nearFoot"><path d="M-9 2h26" stroke="#1d303c" stroke-width="5"/><path d="M-5-8q6-2 11 2l11 5-3 2-20-1Z" fill="#efaf65" stroke="#684439" stroke-width="1.6"/></g></g>
 <g id="weeds"><g id="bank"><use href="#sprig" x="52" y="429"/><use href="#sprig" x="78" y="439"/><use href="#sprig" x="398" y="445"/></g><use href="#bank" x="430"/><use href="#bank" x="860"/><use href="#bank" x="1290"/><use href="#bank" x="1720"/></g></svg></div><figcaption class="plate"><span>PLATE 02 &nbsp; / &nbsp; LIGHTHOUSE MAIL RUN</span><span>EASTBOUND &nbsp; →</span></figcaption></figure>
-<section class="tools" aria-label="骑行控制"><div class="playback"><button type="button" id="play">暂停骑行</button><label class="speed">速度 <input id="speed" type="range" min="0.5" max="2" step="0.25" value="1"><output id="rate" for="speed">1×</output></label><button type="button" id="restart">↺ 重来</button></div><div class="edition"><label for="edition">版本</label><select id="edition"><option value="versions/2026-09-17-gpt-6-astra.html">2026.09.17 · gpt-6-astra</option><option value="versions/2026-11-20-gpt-6.2-astra.html" selected>2026.11.20 · gpt-6.2-astra</option></select></div></section><footer class="foot"><span>MODEL STUDY &nbsp; / &nbsp; gpt-6.2-astra</span><time datetime="2026-11-20T00:12:04+08:00">2026.11.20 · 00:12:04 UTC+8</time></footer></main>
+<section class="tools" aria-label="骑行控制"><div class="playback"><button type="button" id="play">暂停骑行</button><label class="speed">速度 <input id="speed" type="range" min="0.5" max="2" step="0.25" value="1"><output id="rate" for="speed">1×</output></label><button type="button" id="restart">↺ 重来</button></div><div class="edition"><label for="edition">版本</label><select id="edition">
+          <option value="versions/2026-09-17-gpt-6-astra.html">2026.09.17 · gpt-6-astra</option>
+          <option value="versions/2026-11-20-gpt-6.2-astra.html" selected>2026.11.20 · gpt-6.2-astra</option>
+          <option value="versions/2026-12-11-gemini-4-neon.html">2026.12.11 · Gemini 4 Neon</option>
+          <option value="versions/2026-12-11-claude-sonnet-5.5.html">2026.12.11 · Claude Sonnet 5.5</option>
+          <option value="versions/2026-12-11-claude-opus-5.5.html">2026.12.11 · Claude Opus 5.5</option>
+          <option value="versions/2026-12-11-2327-claude-opus-5.5.html">2026.12.11 · Claude Opus 5.5</option>
+          <option value="versions/2026-12-12-1641-gpt-6.3-astra.html">2026.12.12 · gpt-6.3-astra</option>
+          <option value="versions/2026-12-13-2147-deepseek-flash.html">2026.12.13 · deepseek-flash</option>
+          <option value="versions/2026-12-14-2147-deepseek-flash.html">2026.12.14 · deepseek-flash</option>
+        </select></div></section><footer class="foot"><span>MODEL STUDY &nbsp; / &nbsp; gpt-6.2-astra</span><time datetime="2026-11-20T00:12:04+08:00">2026.11.20 · 00:12:04 UTC+8</time></footer></main>
 <script>
 'use strict';
 const VERSION_ID = '2026-11-20-gpt-6.2-astra';
@@ -97,7 +107,7 @@ document.addEventListener('visibilitychange', sync);
 draw(0); sync();
 const base = new URL(location.pathname.includes('/versions/') ? '../' : './', location.href);
 elements.edition.onchange = () => location.assign(new URL(elements.edition.value, base));
-if (location.protocol !== 'file:') fetch(new URL('versions.json', base)).then(response => response.json()).then(versions => {
+if (location.protocol !== 'file:') fetch(new URL('versions.json', base), { cache: 'no-cache' }).then(response => response.json()).then(versions => {
   elements.edition.replaceChildren(...versions.map(version => new Option(version.date + ' · ' + version.model, version.path, false, version.id === VERSION_ID)));
 }).catch(() => {});
 </script></body></html>

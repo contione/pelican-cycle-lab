@@ -14,6 +14,15 @@ DRAFT = ROOT / 'draft.html'
 TEMPLATE = ROOT / 'templates' / 'experiment.html'
 SHANGHAI = timezone(timedelta(hours=8), 'Asia/Shanghai')
 SLOTS = re.compile(r'(<!-- EDIT:\w+ -->).*?(<!-- /EDIT -->)|(// EDIT:motion).*?(// /EDIT)', re.S)
+SELECTOR = re.compile(r'<select\b[^>]*\bid="(?:edition|version)"[^>]*>.*?</select>', re.S)
+FETCH = re.compile(r"fetch\(new URL\('versions\.json', (\w+)\)\)")
+OFFLINE_NAV = """  if (location.protocol === 'file:') {
+    const root = new URL(location.pathname.includes('/versions/') ? '../' : './', location.href);
+    $('version').addEventListener('change', event => {
+      location.href = new URL(`versions/${event.target.value}.html`, root).href;
+    });
+  }
+"""
 
 
 def require(ok, message):
@@ -65,6 +74,79 @@ def validate(page, versions):
             'Keep the draw(t) and layoutScene(small) callbacks.')
 
 
+def selector_style(tag, inner):
+    if 'id="version"' in tag:
+        return 'numbered'
+    if 'aria-label="选择历史模型版本"' not in tag:
+        return 'plain'
+    first = re.search(r'<option[^>]*>([^<]*)</option>', inner)
+    label = html.unescape(first.group(1)) if first else ''
+    return 'full' if re.match(r'^\d{4}\.\d{2}\.\d{2} \d{2}:\d{2} · ', label) else 'smart'
+
+
+def option_markup(versions, current_id, style):
+    lines = []
+    for index, item in enumerate(versions, 1):
+        selected = ' selected' if item['id'] == current_id else ''
+        value = html.escape(item['id'] if style == 'numbered' else item['path'])
+        if style == 'numbered':
+            label = f"{index:02d} — {item['model']} · {item['date']}"
+        elif style == 'plain':
+            label = f"{item['date']} · {item['model']}"
+        elif style == 'smart':
+            same = sum(1 for other in versions
+                       if (other['date'], other['model']) == (item['date'], item['model'])) > 1
+            label = f"{item['date']}{' ' + item['testedAt'][11:16] if same else ''} · {item['model']}"
+        else:
+            label = f"{item['date']} {item['testedAt'][11:16]} · {item['model']}"
+        label = html.escape(label)
+        if style == 'full':
+            lines.append(f'          <option{selected} value="{value}">{label}</option>')
+        else:
+            lines.append(f'          <option value="{value}"{selected}>{label}</option>')
+    return '\n' + '\n'.join(lines) + '\n        '
+
+
+def sync_page(page, versions, current_id):
+    found = SELECTOR.search(page)
+    require(found, f'Missing version selector for {current_id}.')
+    block = found.group(0)
+    split = block.index('>') + 1
+    tag = block[:split]
+    inner = block[split:-len('</select>')]
+    style = selector_style(tag, inner)
+    page = page[:found.start()] + tag + option_markup(versions, current_id, style) + '</select>' + page[found.end():]
+    page = FETCH.sub(r"fetch(new URL('versions.json', \1), { cache: 'no-cache' })", page)
+    if style == 'numbered' and 'versions/${event.target.value}.html' not in page:
+        anchor = '  loadVersions();\n'
+        require(anchor in page, f'Missing loadVersions() call in {current_id}.')
+        page = page.replace(anchor, anchor + OFFLINE_NAV, 1)
+    return page
+
+
+def sync_archives(versions):
+    changed = []
+    for item in versions:
+        target = ROOT / item['path']
+        page = read(target)
+        updated = sync_page(page, versions, item['id'])
+        if updated != page:
+            target.write_bytes(updated.encode())
+            changed.append(item['path'])
+    latest = ROOT / versions[-1]['path']
+    if HOME.read_bytes() != latest.read_bytes():
+        HOME.write_bytes(latest.read_bytes())
+        changed.append('index.html')
+    return changed
+
+
+def archives_in_sync(versions):
+    for item in versions:
+        page = read(ROOT / item['path'])
+        require(sync_page(page, versions, item['id']) == page,
+                f"Version selector out of sync: {item['path']}")
+
+
 def new(versions, model):
     require(not DRAFT.exists(), 'draft.html already exists; finish it or move it aside first.')
     current = entry(model.strip(), datetime.now(SHANGHAI))
@@ -100,6 +182,7 @@ def finish(versions):
     finally:
         manifest_tmp.unlink(missing_ok=True)
         home_tmp.unlink(missing_ok=True)
+    sync_archives(updated)
     DRAFT.unlink()
     print(current['path'])
 
@@ -122,6 +205,7 @@ def main(args):
         require(HOME.read_bytes() == (ROOT / versions[-1]['path']).read_bytes(),
                 'index.html is not the latest archive.')
         validate(read(HOME), versions)
+        archives_in_sync(versions)
         print(f"OK: {len(versions)} entries | {versions[-1]['id']}")
     else:
         raise SystemExit('Usage: python tools/experiment.py new "MODEL" | finish | check')

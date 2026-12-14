@@ -565,7 +565,7 @@
   edition.addEventListener('change', () => location.assign(new URL(edition.value, root)));
   // The embedded options also work when opened directly from disk.
   if (location.protocol !== 'file:') {
-    fetch(new URL('versions.json', root)).then(response => response.json()).then(versions => {
+    fetch(new URL('versions.json', root), { cache: 'no-cache' }).then(response => response.json()).then(versions => {
       if (!versions.some(v => v.id === VERSION_ID)) return;
       edition.replaceChildren(...versions.map(v => {
         return new Option(`${v.date} ${v.testedAt.slice(11,16)} · ${v.model}`, v.path, v.id === VERSION_ID, v.id === VERSION_ID);

@@ -1078,6 +1078,12 @@
           <option value="versions/2026-09-17-gpt-6-astra.html">2026.09.17 · gpt-6-astra</option>
           <option value="versions/2026-11-20-gpt-6.2-astra.html">2026.11.20 · gpt-6.2-astra</option>
           <option value="versions/2026-12-11-gemini-4-neon.html" selected>2026.12.11 · Gemini 4 Neon</option>
+          <option value="versions/2026-12-11-claude-sonnet-5.5.html">2026.12.11 · Claude Sonnet 5.5</option>
+          <option value="versions/2026-12-11-claude-opus-5.5.html">2026.12.11 13:13 · Claude Opus 5.5</option>
+          <option value="versions/2026-12-11-2327-claude-opus-5.5.html">2026.12.11 23:27 · Claude Opus 5.5</option>
+          <option value="versions/2026-12-12-1641-gpt-6.3-astra.html">2026.12.12 · gpt-6.3-astra</option>
+          <option value="versions/2026-12-13-2147-deepseek-flash.html">2026.12.13 · deepseek-flash</option>
+          <option value="versions/2026-12-14-2147-deepseek-flash.html">2026.12.14 · deepseek-flash</option>
         </select>
       </div>
     </section>
@@ -1377,7 +1383,7 @@
     });
 
     if (location.protocol !== 'file:') {
-      fetch(new URL('versions.json', base))
+      fetch(new URL('versions.json', base), { cache: 'no-cache' })
         .then(res => {
           if (!res.ok) throw new Error(`HTTP ${res.status}`);
           return res.json();
